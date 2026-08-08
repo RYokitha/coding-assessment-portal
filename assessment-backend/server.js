@@ -8,36 +8,30 @@ const connectDB = require("./config/db");
 // =============================
 // IMPORT ROUTES
 // =============================
-
 const authRoutes = require("./routes/authRoutes");
 const studentAuthRoutes = require("./routes/studentAuthRoutes");
 const studentRoutes = require("./routes/studentRoutes");
-
 const questionRoutes = require("./routes/questionRoutes");
 const assessmentRoutes = require("./routes/assessmentRoutes");
 const resultRoutes = require("./routes/resultRoutes");
-
 const dashboardRoutes = require("./routes/dashboardRoutes");
 
 // =============================
 // CREATE APP
 // =============================
-
 const app = express();
 
 // =============================
 // CONNECT DATABASE
 // =============================
-
 connectDB();
 
 // =============================
 // MIDDLEWARE
 // =============================
-
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
   })
 );
@@ -53,7 +47,6 @@ app.use(
 // =============================
 // REQUEST LOGGER
 // =============================
-
 app.use((req, res, next) => {
   console.log(`${req.method} ${req.url}`);
   next();
@@ -62,7 +55,6 @@ app.use((req, res, next) => {
 // =============================
 // DEFAULT ROUTE
 // =============================
-
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -73,7 +65,6 @@ app.get("/", (req, res) => {
 // =============================
 // API ROUTES
 // =============================
-
 app.use("/api/auth", authRoutes);
 
 app.use(
@@ -109,7 +100,6 @@ app.use(
 // =============================
 // 404 ROUTE
 // =============================
-
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -121,7 +111,6 @@ app.use((req, res) => {
 // =============================
 // ERROR HANDLER
 // =============================
-
 app.use((err, req, res, next) => {
   console.error("SERVER ERROR:", err);
 
@@ -134,11 +123,8 @@ app.use((err, req, res, next) => {
 // =============================
 // START SERVER
 // =============================
-
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(
-    `🚀 Server running on http://localhost:${PORT}`
-  );
-});
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+}); 
