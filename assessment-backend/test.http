@@ -1,0 +1,15 @@
+### Test Server
+GET http://localhost:5000/
+
+### Test Auth Route
+GET http://localhost:5000/api/auth/test
+
+### Register Admin
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin",
+  "email": "admin@test.com",
+  "password": "admin123"
+}
